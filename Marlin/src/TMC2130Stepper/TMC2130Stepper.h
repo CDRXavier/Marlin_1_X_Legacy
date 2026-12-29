@@ -399,7 +399,8 @@ class TMC2130Stepper {
 		float Rsense = 0.11;
 		uint8_t status_response;
 		bool flag_otpw = false;
-
+		//public for "direct" manipulation; you have a int, might as well.
+		uint16_t val_mA           = 0;
 	private:
 		//const uint8_t WRITE     = 0b10000000;
 		//const uint8_t READ      = 0b00000000;
@@ -441,6 +442,6 @@ class TMC2130Stepper {
 
 		void send2130(uint8_t addressByte, uint32_t *config);
 
-		uint16_t val_mA           = 0;
+
 		const bool uses_sw_spi;
 };
