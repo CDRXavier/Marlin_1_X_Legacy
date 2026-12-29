@@ -95,7 +95,7 @@ uint8_t progress_bar_percent;
 #if ENABLED(DOGLCD)
 #include "ultralcd_impl_DOGM.h"
 #include "src/X8glib/X8glib.h"
-#warning "doglcdincult"
+//#warning "doglcdincult"
 bool drawing_screen, first_page; // = false
 #else
 #include "ultralcd_impl_HD44780.h"
@@ -1665,6 +1665,92 @@ void lcd_pwm_menu() {
 }
 
 #endif // HAS_MOTOR_CURRENT_PWM
+
+#if HAS_TRINAMIC
+
+// The edit already stored the new value in the driver's val_mA; this pushes it into the CS register
+  #define _TMC_COMMIT(ST) stepper##ST.setCurrent(stepper##ST.getCurrent(), R_SENSE, HOLD_MULTIPLIER)
+
+  #define _TMC_ITEM(ST, LBL) \
+    MENU_MULTIPLIER_ITEM_EDIT_CALLBACK(int3, LBL, (int16_t*)&stepper##ST.val_mA, TMC_MENU_MIN_MA, TMC_MENU_MAX_MA, lcd_tmc_commit)
+
+  static void lcd_tmc_commit() {
+    #if AXIS_IS_TMC(X)
+      _TMC_COMMIT(X);
+    #endif
+    #if AXIS_IS_TMC(Y)
+      _TMC_COMMIT(Y);
+    #endif
+    #if AXIS_IS_TMC(Z)
+      _TMC_COMMIT(Z);
+    #endif
+    #if AXIS_IS_TMC(X2)
+      _TMC_COMMIT(X2);
+    #endif
+    #if AXIS_IS_TMC(Y2)
+      _TMC_COMMIT(Y2);
+    #endif
+    #if AXIS_IS_TMC(Z2)
+      _TMC_COMMIT(Z2);
+    #endif
+    #if AXIS_IS_TMC(E0)
+      _TMC_COMMIT(E0);
+    #endif
+    #if AXIS_IS_TMC(E1)
+      _TMC_COMMIT(E1);
+    #endif
+    #if AXIS_IS_TMC(E2)
+      _TMC_COMMIT(E2);
+    #endif
+    #if AXIS_IS_TMC(E3)
+      _TMC_COMMIT(E3);
+    #endif
+    #if AXIS_IS_TMC(E4)
+      _TMC_COMMIT(E4);
+    #endif
+  }
+
+  void lcd_tmc_menu() {
+    START_MENU();
+    MENU_BACK(MSG_CONTROL);
+    #if AXIS_IS_TMC(X)
+      _TMC_ITEM(X, MSG_X);
+    #endif
+    #if AXIS_IS_TMC(Y)
+      _TMC_ITEM(Y, MSG_Y);
+    #endif
+    #if AXIS_IS_TMC(Z)
+      _TMC_ITEM(Z, MSG_Z);
+    #endif
+    #if AXIS_IS_TMC(X2)
+      _TMC_ITEM(X2, MSG_X "2");
+    #endif
+    #if AXIS_IS_TMC(Y2)
+      _TMC_ITEM(Y2, MSG_Y "2");
+    #endif
+    #if AXIS_IS_TMC(Z2)
+      _TMC_ITEM(Z2, MSG_Z "2");
+    #endif
+    #if AXIS_IS_TMC(E0)
+      _TMC_ITEM(E0, MSG_E "0");
+    #endif
+    #if AXIS_IS_TMC(E1)
+      _TMC_ITEM(E1, MSG_E "1");
+    #endif
+    #if AXIS_IS_TMC(E2)
+      _TMC_ITEM(E2, MSG_E "2");
+    #endif
+    #if AXIS_IS_TMC(E3)
+      _TMC_ITEM(E3, MSG_E "3");
+    #endif
+    #if AXIS_IS_TMC(E4)
+      _TMC_ITEM(E4, MSG_E "4");
+    #endif
+    END_MENU();
+  }
+
+#endif //HAS_TRINAMIC
+
 
 constexpr int16_t heater_maxtemp[HOTENDS] = ARRAY_BY_HOTENDS(HEATER_0_MAXTEMP, HEATER_1_MAXTEMP, HEATER_2_MAXTEMP, HEATER_3_MAXTEMP, HEATER_4_MAXTEMP);
 
@@ -3575,7 +3661,9 @@ void lcd_control_menu() {
 #if HAS_MOTOR_CURRENT_PWM
   MENU_ITEM(submenu, MSG_DRIVE_STRENGTH, lcd_pwm_menu);
 #endif
-
+#if HAS_TRINAMIC
+  MENU_ITEM(submenu, MSG_DRIVE_STRENGTH, lcd_tmc_menu);
+#endif
 #if ENABLED(BLTOUCH)
   MENU_ITEM(submenu, MSG_BLTOUCH, bltouch_menu);
 #endif

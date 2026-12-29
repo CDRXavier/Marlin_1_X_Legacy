@@ -1,17 +1,16 @@
 # Set the default behavior, in case people don't have core.autocrlf set.
-* -text
+* text=binary
 
 # Files with Unix line endings
-*.c   -text
-*.cpp -text
-*.h   -text
-*.ino -text
-*.py  -text
-*.sh  -text
-*.scad -text
-
+*.c   binary
+*.cpp binary
+*.h   binary
+*.ino binary
+*.py  binary
+*.sh  binary
+*.scad binary
 # Files with native line endings
-# *.sln -text
+# *.sln binary
 
 # Binary files
 *.png binary

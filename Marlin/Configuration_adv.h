@@ -1168,6 +1168,10 @@
  */
 #if HAS_TRINAMIC
 
+// 950 mA is the most rms_current() can represent at R_SENSE 0.22
+  #define TMC_MENU_MIN_MA 100
+  #define TMC_MENU_MAX_MA 950
+
   #define R_SENSE           0.22  // R_sense resistor for SilentStepStick2130
   #define HOLD_MULTIPLIER      1  // Scales down the holding current from run current
   #define INTERPOLATE       true  // Interpolate X/Y/Z_MICROSTEPS to 256
