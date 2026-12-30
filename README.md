@@ -22,7 +22,7 @@ Download earlier versions of Marlin on the [Releases page](https://github.com/Ma
 ## Recent Changes
 - menu item for controlling TMC 2130 current 
 - allow for per-axis config for TMC 2130
-- Fix stall on global hardware init by switching to X8G Lib for graphical LCDs
+- Fix stalls on global variable init by switching to X8G Lib for graphical LCDs
 - Cache file list to increase performance in file selection screen
 - Hardware SPI support for SSD1306 displays
 - Bundled "vendor copy" U8glib
