@@ -1227,6 +1227,12 @@
    */
   #define STEALTHCHOP
 
+  // Power-on mode per axis: true = stealthChop, false = spreadCycle.
+  // Requires STEALTHCHOP. E is always spreadCycle.
+  #define X_STEALTH_DEFAULT true
+  #define Y_STEALTH_DEFAULT true
+  #define Z_STEALTH_DEFAULT true
+
   /**
    * Monitor Trinamic TMC2130 and TMC2208 drivers for error conditions,
    * like overtemperature and short to ground. TMC2208 requires hardware serial.

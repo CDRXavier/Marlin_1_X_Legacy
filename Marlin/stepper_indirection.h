@@ -55,6 +55,7 @@
 
 #if HAS_DRIVER(TMC2130)
   #include "src/TMC2130Stepper/TMC2130Stepper.h"
+  extern bool stealth_enabled[XYZ];
   void tmc2130_init_to_defaults();
 #endif
 
