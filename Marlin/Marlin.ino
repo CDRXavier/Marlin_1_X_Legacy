@@ -3,6 +3,9 @@
 
   Marlin 1.x Firmware. SSD1306 Einsy branch
 
+  Experimental TMC menus
+  Experimental X8GLib
+
   (c) 2011-2018 MarlinFirmware
   Portions of Marlin are (c) by their respective authors.
   All code complies with GPLv2 and/or GPLv3
