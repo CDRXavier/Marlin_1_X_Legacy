@@ -1,5 +1,5 @@
 # Set the default behavior, in case people don't have core.autocrlf set.
-* text=binary
+* text=auto
 
 # Files with Unix line endings
 *.c    text eol=lf
