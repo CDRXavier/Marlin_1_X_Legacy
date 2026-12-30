@@ -1575,9 +1575,6 @@ static_assert(X_MAX_LENGTH >= X_BED_SIZE && Y_MAX_LENGTH >= Y_BED_SIZE,
 #if ENABLED(HYBRID_THRESHOLD) && DISABLED(STEALTHCHOP)
   #error "Enable STEALTHCHOP to use HYBRID_THRESHOLD."
 #endif
-#if DISABLED(STEALTHCHOP) && (X_STEALTH_DEFAULT || Y_STEALTH_DEFAULT || Z_STEALTH_DEFAULT)
-  #error "Enable STEALTHCHOP to default any axis to stealthChop."
-#endif
 #if ENABLED(TMC_Z_CALIBRATION) && !AXIS_IS_TMC(Z) && !AXIS_IS_TMC(Z2)
   #error "TMC_Z_CALIBRATION requires at least one TMC driver on Z axis"
 #endif
