@@ -918,6 +918,49 @@ void MarlinSettings::postprocess() {
     };
     EEPROM_WRITE(tmc_sgt);
 
+
+#if false
+_FIELD_TEST(tmc_stealth);
+uint16_t tmc_stealth = 0;
+#if AXIS_DRIVER_TYPE(X, TMC2130)
+  if (X_STEALTH_ENABLED) SBI(tmc_stealth, TMC_X);
+#endif
+#if AXIS_DRIVER_TYPE(X2, TMC2130)
+  if (X2_STEALTH_ENABLED) SBI(tmc_stealth, TMC_X2);
+#endif
+#if AXIS_DRIVER_TYPE(Y, TMC2130)
+  if (Y_STEALTH_ENABLED) SBI(tmc_stealth, TMC_Y);
+#endif
+#if AXIS_DRIVER_TYPE(Y2, TMC2130)
+  if (Y2_STEALTH_ENABLED) SBI(tmc_stealth, TMC_Y2);
+#endif
+#if AXIS_DRIVER_TYPE(Z, TMC2130)
+  if (Z_STEALTH_ENABLED) SBI(tmc_stealth, TMC_Z);
+#endif
+#if AXIS_DRIVER_TYPE(Z2, TMC2130)
+  if (Z2_STEALTH_ENABLED) SBI(tmc_stealth, TMC_Z2);
+#endif
+#if AXIS_DRIVER_TYPE(E0, TMC2130)
+  if (E0_STEALTH_ENABLED) SBI(tmc_stealth, TMC_E0);
+#endif
+#if AXIS_DRIVER_TYPE(E1, TMC2130)
+  if (E1_STEALTH_ENABLED) SBI(tmc_stealth, TMC_E1);
+#endif
+#if AXIS_DRIVER_TYPE(E2, TMC2130)
+  if (E2_STEALTH_ENABLED) SBI(tmc_stealth, TMC_E2);
+#endif
+#if AXIS_DRIVER_TYPE(E3, TMC2130)
+  if (E3_STEALTH_ENABLED) SBI(tmc_stealth, TMC_E3);
+#endif
+#if AXIS_DRIVER_TYPE(E4, TMC2130)
+  if (E4_STEALTH_ENABLED) SBI(tmc_stealth, TMC_E4);
+#endif
+EEPROM_WRITE(tmc_stealth);
+
+#else
+#warning "EEPROM store for TMC status DISABLED"
+    #endif
+
     //
     // Linear Advance
     //
@@ -1534,6 +1577,25 @@ void MarlinSettings::postprocess() {
           #endif
         }
       #endif
+
+#if false
+
+uint16_t tmc_stealth;
+EEPROM_READ(tmc_stealth);
+if (!validating) {
+  #if AXIS_DRIVER_TYPE(X, TMC2130)
+    X_STEALTH_ENABLED = TEST(tmc_stealth, TMC_X);
+  #endif
+  // same for the other axes
+  #if ENABLED(STEALTHCHOP)
+    tmc_stealth_commit();
+  #endif
+}
+
+#else
+#warning "EEPROM stealth read DISABLED"
+#endif
+
 
       //
       // Linear Advance

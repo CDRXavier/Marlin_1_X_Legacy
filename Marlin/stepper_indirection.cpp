@@ -182,6 +182,81 @@
   // https://www.trinamic.com/products/integrated-circuits/details/tmc2130/
 
 
+
+#if ENABLED(STEALTHCHOP)
+  #if AXIS_DRIVER_TYPE(X, TMC2130)
+   bool X_STEALTH_ENABLED = X_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(X2, TMC2130)
+    bool X2_STEALTH_ENABLED = X2_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(Y, TMC2130)
+     bool Y_STEALTH_ENABLED = Y_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(Y2, TMC2130)
+     bool Y2_STEALTH_ENABLED = Y2_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(Z, TMC2130)
+    bool Z_STEALTH_ENABLED = Z_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(Z2, TMC2130)
+    bool Z2_STEALTH_ENABLED = Z2_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(E0, TMC2130)
+    bool E0_STEALTH_ENABLED = E0_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(E1, TMC2130)
+    bool E1_STEALTH_ENABLED = E1_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(E2, TMC2130)
+    bool E2_STEALTH_ENABLED = E2_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(E3, TMC2130)
+    bool E3_STEALTH_ENABLED = E3_STEALTH_DEFAULT;
+  #endif
+  #if AXIS_DRIVER_TYPE(E4, TMC2130)
+    bool E4_STEALTH_ENABLED = E4_STEALTH_DEFAULT;
+  #endif
+
+  #define _STEALTH_COMMIT(ST) stepper##ST.stealthChop(ST##_STEALTH_ENABLED)
+
+void tmc_stealth_commit() {
+  #if AXIS_DRIVER_TYPE(X, TMC2130)
+      _STEALTH_COMMIT(X);
+    #endif
+    #if AXIS_DRIVER_TYPE(X2, TMC2130)
+      _STEALTH_COMMIT(X2);
+    #endif
+    #if AXIS_DRIVER_TYPE(Y, TMC2130)
+      _STEALTH_COMMIT(Y);
+    #endif
+    #if AXIS_DRIVER_TYPE(Y2, TMC2130)
+      _STEALTH_COMMIT(Y2);
+    #endif
+    #if AXIS_DRIVER_TYPE(Z, TMC2130)
+      _STEALTH_COMMIT(Z);
+    #endif
+    #if AXIS_DRIVER_TYPE(Z2, TMC2130)
+      _STEALTH_COMMIT(Z2);
+    #endif
+    #if AXIS_DRIVER_TYPE(E0, TMC2130)
+      _STEALTH_COMMIT(E0);
+    #endif
+    #if AXIS_DRIVER_TYPE(E1, TMC2130)
+      _STEALTH_COMMIT(E1);
+    #endif
+    #if AXIS_DRIVER_TYPE(E2, TMC2130)
+      _STEALTH_COMMIT(E2);
+    #endif
+    #if AXIS_DRIVER_TYPE(E3, TMC2130)
+      _STEALTH_COMMIT(E3);
+    #endif
+    #if AXIS_DRIVER_TYPE(E4, TMC2130)
+      _STEALTH_COMMIT(E4);
+    #endif
+}
+#endif
+
 void tmc2130_init(
   TMC2130Stepper &st,
   const uint16_t mA,
@@ -194,12 +269,16 @@ void tmc2130_init(
   const int8_t hysteresis_start,
   const int8_t hysteresis_end,
 
+const bool stealth_enabled,
   const uint8_t stealth_freq,
   const uint8_t stealth_gradient,
   const uint8_t stealth_amplitude
 ) {
 
-  #if DISABLED(STEALTHCHOP) || DISABLED(HYBRID_THRESHOLD)
+  #if DISABLED(STEALTHCHOP)
+    UNUSED(stealth_enabled);
+  #endif
+  #if DISABLED(HYBRID_THRESHOLD)
     UNUSED(thrs);
     UNUSED(spmm);
   #endif
@@ -222,7 +301,7 @@ void tmc2130_init(
     st.stealth_autoscale(1);
     st.stealth_gradient(stealth_gradient);
     st.stealth_amplitude(stealth_amplitude);
-    st.stealthChop(1);
+    st.stealthChop(stealth_enabled);
 
     #if ENABLED(HYBRID_THRESHOLD)
       st.stealth_max_speed(
@@ -287,43 +366,54 @@ void tmc2130_init(
     #if AXIS_DRIVER_TYPE(X, TMC2130)
       //_TMC2130_INIT( X, planner.axis_steps_per_mm[X_AXIS]);
       //0.0045H, 3 ohm 
-      tmc2130_init(stepperX,X_CURRENT,X_MICROSTEPS,X_HYBRID_THRESHOLD,planner.axis_steps_per_mm[X_AXIS],54,3,1,-3,1,5,255);
+      X_STEALTH_ENABLED = X_STEALTH_DEFAULT;
+      tmc2130_init(stepperX,X_CURRENT,X_MICROSTEPS,X_HYBRID_THRESHOLD,planner.axis_steps_per_mm[X_AXIS],36,3,1,-3,X_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(X2, TMC2130)
       //_TMC2130_INIT(X2, planner.axis_steps_per_mm[X_AXIS]);
-    tmc2130_init(stepperX2,X2_CURRENT,X2_MICROSTEPS,X2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[X_AXIS],54,3,1,-3,1,5,255);
+      X2_STEALTH_ENABLED = X2_STEALTH_DEFAULT;
+    tmc2130_init(stepperX2,X2_CURRENT,X2_MICROSTEPS,X2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[X_AXIS],36,3,1,-3,X2_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(Y, TMC2130)
       //_TMC2130_INIT( Y, planner.axis_steps_per_mm[Y_AXIS]);
-    tmc2130_init(stepperY,Y_CURRENT,Y_MICROSTEPS,Y_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Y_AXIS],54,3,1,-3,1,5,255);
+      Y_STEALTH_ENABLED = Y_STEALTH_DEFAULT;
+    tmc2130_init(stepperY,Y_CURRENT,Y_MICROSTEPS,Y_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Y_AXIS],36,3,1,-3,Y_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(Y2, TMC2130)
       //_TMC2130_INIT(Y2, planner.axis_steps_per_mm[Y_AXIS]);
-    tmc2130_init(stepperY2,Y2_CURRENT,Y2_MICROSTEPS,Y2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Y_AXIS],54,3,1,-3,1,5,255);
+      Y2_STEALTH_ENABLED = Y2_STEALTH_DEFAULT;
+    tmc2130_init(stepperY2,Y2_CURRENT,Y2_MICROSTEPS,Y2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Y_AXIS],36,3,1,-3,Y2_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(Z, TMC2130)
       //_TMC2130_INIT( Z, planner.axis_steps_per_mm[Z_AXIS]);
-    tmc2130_init(stepperZ,Z_CURRENT,Z_MICROSTEPS,Z_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Z_AXIS],54,3,1,-3,1,5,255);
+      Z_STEALTH_ENABLED = Z_STEALTH_DEFAULT;
+    tmc2130_init(stepperZ,Z_CURRENT,Z_MICROSTEPS,Z_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Z_AXIS],36,3,1,-3,Z_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(Z2, TMC2130)
       //_TMC2130_INIT(Z2, planner.axis_steps_per_mm[Z_AXIS]);
-    tmc2130_init(stepperZ2,Z2_CURRENT,Z2_MICROSTEPS,Z2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Z_AXIS],54,3,1,-3,1,5,255);
+      Z2_STEALTH_ENABLED = Z2_STEALTH_DEFAULT;
+    tmc2130_init(stepperZ2,Z2_CURRENT,Z2_MICROSTEPS,Z2_HYBRID_THRESHOLD,planner.axis_steps_per_mm[Z_AXIS],36,3,1,-3,Z2_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(E0, TMC2130)
       //_TMC2130_INIT(E0, planner.axis_steps_per_mm[E_AXIS]);
       //0.008H, 6.5 ohm
-    tmc2130_init(stepperE0,E0_CURRENT,E0_MICROSTEPS,E0_HYBRID_THRESHOLD,planner.axis_steps_per_mm[E_AXIS],54,3,1,-3,1,5,255);
+      E0_STEALTH_ENABLED = E0_STEALTH_DEFAULT;
+    tmc2130_init(stepperE0,E0_CURRENT,E0_MICROSTEPS,E0_HYBRID_THRESHOLD,planner.axis_steps_per_mm[E_AXIS],36,3,1,-3,E0_STEALTH_DEFAULT,1,5,255);
     #endif
     #if AXIS_DRIVER_TYPE(E1, TMC2130)
+    E1_STEALTH_ENABLED = E1_STEALTH_DEFAULT;
       { constexpr int extruder = 1; /*_TMC2130_INIT(E1, planner.axis_steps_per_mm[E_AXIS_N]); */}
     #endif
     #if AXIS_DRIVER_TYPE(E2, TMC2130)
+    E2_STEALTH_ENABLED = E2_STEALTH_DEFAULT;
       { constexpr int extruder = 2; /*_TMC2130_INIT(E2, planner.axis_steps_per_mm[E_AXIS_N]);*/ }
     #endif
     #if AXIS_DRIVER_TYPE(E3, TMC2130)
+    E3_STEALTH_ENABLED = E3_STEALTH_DEFAULT;
       { constexpr int extruder = 3; /*_TMC2130_INIT(E3, planner.axis_steps_per_mm[E_AXIS_N]);*/ }
     #endif
     #if AXIS_DRIVER_TYPE(E4, TMC2130)
+    E4_STEALTH_ENABLED = E4_STEALTH_DEFAULT;
       { constexpr int extruder = 4; /*_TMC2130_INIT(E4, planner.axis_steps_per_mm[E_AXIS_N]);*/ }
     #endif
 

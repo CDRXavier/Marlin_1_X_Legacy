@@ -1225,7 +1225,20 @@
    * Use Trinamic's ultra quiet stepping mode.
    * When disabled, Marlin will use spreadCycle stepping mode.
    */
-  //#define STEALTHCHOP
+  #define STEALTHCHOP
+  #ifdef STEALTHCHOP
+    #define X_STEALTH_DEFAULT true
+    #define X2_STEALTH_DEFAULT true
+    #define Y_STEALTH_DEFAULT true
+    #define Y2_STEALTH_DEFAULT true
+    #define Z_STEALTH_DEFAULT true
+    #define Z2_STEALTH_DEFAULT true
+    #define E0_STEALTH_DEFAULT true
+    #define E1_STEALTH_DEFAULT true
+    #define E2_STEALTH_DEFAULT true
+    #define E3_STEALTH_DEFAULT true
+    #define E4_STEALTH_DEFAULT true
+  #endif
 
   /**
    * Monitor Trinamic TMC2130 and TMC2208 drivers for error conditions,
@@ -1322,6 +1335,8 @@
    */
   #define TMC_ADV() {  }
 
+//note: to configure chopper setting, go directly to stepper_indirection.cpp
+//modify the function calls in tmc2130_init_to_defaults()
 #endif // TMC2130 || TMC2208
 
 // @section L6470

@@ -1710,6 +1710,14 @@ void lcd_pwm_menu() {
     #endif
   }
 
+#if ENABLED(STEALTHCHOP)
+  #define _STEALTH_ITEM(ST, LBL) MENU_ITEM_EDIT_CALLBACK(bool, LBL, &ST##_STEALTH_ENABLED, lcd_stealth_commit)
+  static void lcd_stealth_commit() {
+    planner.synchronize();
+    tmc_stealth_commit();
+  }
+#endif
+
   void lcd_tmc_menu() {
     START_MENU();
     MENU_BACK(MSG_CONTROL);
@@ -1746,8 +1754,47 @@ void lcd_pwm_menu() {
     #if AXIS_IS_TMC(E4)
       _TMC_ITEM(E4, MSG_E "4");
     #endif
+ #if ENABLED(STEALTHCHOP)
+    #if AXIS_IS_TMC(X)
+      _STEALTH_ITEM(X, MSG_X);
+    #endif
+    #if AXIS_IS_TMC(Y)
+      _STEALTH_ITEM(Y, MSG_Y);
+    #endif
+    #if AXIS_IS_TMC(Z)
+      _STEALTH_ITEM(Z, MSG_Z);
+    #endif
+    #if AXIS_IS_TMC(X2)
+      _STEALTH_ITEM(X2, MSG_X "2");
+    #endif
+    #if AXIS_IS_TMC(Y2)
+      _STEALTH_ITEM(Y2, MSG_Y "2");
+    #endif
+    #if AXIS_IS_TMC(Z2)
+      _STEALTH_ITEM(Z2, MSG_Z "2");
+    #endif
+    #if AXIS_IS_TMC(E0)
+      _STEALTH_ITEM(E0, MSG_E "0");
+    #endif
+    #if AXIS_IS_TMC(E1)
+      _STEALTH_ITEM(E1, MSG_E "1");
+    #endif
+    #if AXIS_IS_TMC(E2)
+      _STEALTH_ITEM(E2, MSG_E "2");
+    #endif
+    #if AXIS_IS_TMC(E3)
+      _STEALTH_ITEM(E3, MSG_E "3");
+    #endif
+    #if AXIS_IS_TMC(E4)
+      _STEALTH_ITEM(E4, MSG_E "4");
+    #endif
+  #endif
+
+    
     END_MENU();
   }
+
+ 
 
 #endif //HAS_TRINAMIC
 

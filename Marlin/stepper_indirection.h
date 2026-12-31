@@ -56,6 +56,51 @@
 #if HAS_DRIVER(TMC2130)
   #include "src/TMC2130Stepper/TMC2130Stepper.h"
   void tmc2130_init_to_defaults();
+  void tmc_stealth_commit();
+  void tmc2130_init(
+  TMC2130Stepper &st,
+  const uint16_t ,  const uint16_t ,  const uint32_t ,  const float ,
+  const uint8_t ,  const uint8_t ,  const int8_t ,  const int8_t ,
+  const bool ,  const uint8_t ,  const uint8_t ,  const uint8_t 
+  );
+
+#if ENABLED(STEALTHCHOP)
+  #if AXIS_DRIVER_TYPE(X, TMC2130)
+  extern bool X_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(X2, TMC2130)
+   extern bool X2_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(Y, TMC2130)
+    extern bool Y_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(Y2, TMC2130)
+    extern bool Y2_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(Z, TMC2130)
+   extern bool Z_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(Z2, TMC2130)
+   extern bool Z2_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(E0, TMC2130)
+   extern bool E0_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(E1, TMC2130)
+   extern bool E1_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(E2, TMC2130)
+   extern bool E2_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(E3, TMC2130)
+   extern bool E3_STEALTH_ENABLED;
+  #endif
+  #if AXIS_DRIVER_TYPE(E4, TMC2130)
+   extern bool E4_STEALTH_ENABLED;
+  #endif
+#endif
+
+
 #endif
 
 #if HAS_DRIVER(TMC2208)
